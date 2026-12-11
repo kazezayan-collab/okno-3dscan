@@ -1,0 +1,32 @@
+# Сборка окна для Microsoft Store (MSIX). Запуск: Actions → «Сборка окна для Microsoft Store» → Run workflow.
+# Готовый пакет — в Artifacts «3DSCAN-Okno-msix»: его загружают в Partner Center (Store подписывает сам). Копия — store/build-store.yml.
+name: Сборка окна для Microsoft Store
+on:
+  workflow_dispatch:
+jobs:
+  msix:
+    runs-on: windows-latest
+    env:
+      MSIX_NAME: ${{ vars.MSIX_NAME }}
+      MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
+      MSIX_PUBLISHER_NAME: ${{ vars.MSIX_PUBLISHER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Зависимости
+        run: npm install
+      - name: Значки из app-icon.png
+        run: npm run icon
+      - name: Программа (без установщика)
+        run: npx tauri build --no-bundle
+      - name: Пакет MSIX
+        shell: pwsh
+        run: ./store/make-msix.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 3DSCAN-Okno-msix
+          path: store/out/*.msix
+          retention-days: 14

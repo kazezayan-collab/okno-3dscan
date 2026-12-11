@@ -1,0 +1,27 @@
+# Сборка окна врача для Mac (Apple Silicon и Intel) на сервере GitHub — ТОЛЬКО вручную по слову Ayan (11.12: минута Mac = 10 минут Linux).
+# Запуск: Actions → «Сборка окна для Mac» → Run workflow. Готовый .dmg — в Artifacts.
+name: Сборка окна для Mac
+on:
+  workflow_dispatch:
+jobs:
+  mac:
+    runs-on: macos-15-intel  # 03.12: на macos-latest (ARM) у GitHub не хватало машин; Intel собирает тот же универсальный .dmg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Зависимости
+        run: npm install
+      - name: Значки из app-icon.png
+        run: npm run icon
+      - name: Сборка
+        run: npm run build:mac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 3DSCAN-Okno-mac
+          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          retention-days: 14

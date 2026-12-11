@@ -1,0 +1,23 @@
+# Автотест окна врача на Windows (поиск папки снимка и др.). Запускается при каждой отправке в GitHub и вручную.
+name: Автотест окна
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]   # 11.12: на main автотест идёт внутри «Сборки окна для Windows»
+    paths-ignore: ['**.md', 'store/**']
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Зависимости
+        run: npm install
+      - name: Значки из app-icon.png
+        run: npm run icon
+      - name: Тесты
+        working-directory: src-tauri
+        run: cargo test --release -- --nocapture
