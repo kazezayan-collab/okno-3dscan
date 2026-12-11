@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Описание пакета для Microsoft Store (MSIX). Значения __ИМЯ__ подставляет store/make-msix.ps1:
+     __NAME__, __PUBLISHER__, __PUBLISHER_NAME__ — из Partner Center («Удостоверение продукта»), __VERSION__ — из tauri.conf.json. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <Identity Name="__NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>3D SCAN · Окно врача</DisplayName>
+    <PublisherDisplayName>__PUBLISHER_NAME__</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Окно врача 3D SCAN: направления на рентгенодиагностику и готовые снимки.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+    <!-- Библиотеки Visual C++ для программы: Store ставит их сам. -->
+    <PackageDependency Name="Microsoft.VCLibs.140.00.UWPDesktop" MinVersion="14.0.30035.0"
+      Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="ru-RU" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Okno" Executable="okno-3dscan.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="3D SCAN · Окно врача"
+        Description="Направления и готовые снимки 3D SCAN"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Square71x71Logo="Assets\Square71x71Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- «Запускать при включении» в Store-версии: включает сама программа при первом запуске (как в обычной версии). -->
+        <desktop:Extension Category="windows.startupTask" Executable="okno-3dscan.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="OknoStartup" Enabled="false" DisplayName="3D SCAN · Окно врача" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <!-- Обычная программа Windows (окно у края, значок у часов, подключение к серверу снимков). -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

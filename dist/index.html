@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>3D SCAN</title>
+<!-- 0.5.0: стартовая страница внутри программы. Ждёт связи с сайтом и сама открывает окно врача:
+     компьютер в клинике часто включается раньше, чем появляется интернет. Без данных пациентов. -->
+<style>
+  body { margin: 0; padding: 24px 16px; background: #F5F7FA; color: #1F2A37; font: 14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; }
+  b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  #m { color: #6B7280; }
+</style></head>
+<body>
+<b>3D SCAN · Направления</b>
+<div id="m">Открываем окно…</div>
+<script>
+(function () {
+  var SITE = 'https://napravlenie-3d-scan.kz/vidzhet.php', n = 0, m = document.getElementById('m');
+  function go() {
+    fetch(SITE, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+      .then(function () { location.replace(SITE); })
+      .catch(function () {
+        n++;
+        m.textContent = 'Нет связи с сайтом 3D SCAN. Окно подключится само, как только появится интернет.';
+        setTimeout(go, n < 6 ? 5000 : 15000);
+      });
+  }
+  window.addEventListener('online', function () { n = 0; go(); });
+  go();
+})();
+</script>
+</body></html>

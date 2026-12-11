@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>3D SCAN</title>
+<!-- 0.5.0: маленькое окно без связи с сайтом — ждёт интернет и само открывает vidzhet.php?mini=1. -->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { box-sizing: border-box; padding: 10px 12px; background: #fff; border: 1px solid #D0D7DE; color: #1F2A37;
+         font: 13px/1.35 -apple-system, "Segoe UI", Arial, sans-serif; display: flex; flex-direction: column; justify-content: space-between; }
+  #m { color: #6B7280; }
+  a { align-self: flex-start; color: #3D8BDF; text-decoration: none; font-weight: 600; }
+</style></head>
+<body>
+<div><b>3D SCAN</b><div id="m">Загружаем…</div></div>
+<a href="okno://open" title="Открыть окно целиком">Развернуть</a>
+<script>
+(function () {
+  var SITE = 'https://napravlenie-3d-scan.kz/vidzhet.php', n = 0, m = document.getElementById('m');
+  function go() {
+    fetch(SITE, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+      .then(function () { location.replace(SITE + '?mini=1'); })
+      .catch(function () {
+        n++;
+        m.textContent = 'Нет интернета — подключимся сами.';
+        setTimeout(go, n < 6 ? 5000 : 15000);
+      });
+  }
+  window.addEventListener('online', function () { n = 0; go(); });
+  go();
+})();
+</script>
+</body></html>

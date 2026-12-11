@@ -1,0 +1,14 @@
+{
+  "name": "okno-3dscan",
+  "private": true,
+  "version": "0.6.3",
+  "scripts": {
+    "icon": "tauri icon app-icon.png",
+    "build": "tauri build",
+    "build:win": "tauri build --bundles nsis",
+    "build:mac": "tauri build --target universal-apple-darwin --bundles dmg"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
